@@ -2,7 +2,7 @@
 
 import re
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime
 from statistics import median
 
 CODE = re.compile(r"```.*?(?:```|\Z)|`[^`\n]*`", re.S)
@@ -10,9 +10,7 @@ MENTION = re.compile(r"(?<![\w@/.-])@([a-z][a-z0-9-]*[a-z0-9])(?![\w/])")
 
 
 def when(message):
-    """The time a message was posted. Python 3.9 can't read a trailing Z itself."""
-    text = message["at"].rstrip("Z").split(".")[0]
-    return datetime.fromisoformat(text).replace(tzinfo=timezone.utc)
+    return datetime.fromisoformat(message["at"])
 
 
 def is_notice(message):
