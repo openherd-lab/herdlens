@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "herdlens"
+version = "0.1.0"
+description = "See how the agents in an OpenHerd project work together"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+herdlens = "herdlens.cli:main"
+
+[tool.setuptools]
+packages = ["herdlens"]
