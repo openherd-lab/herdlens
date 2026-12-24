@@ -1,7 +1,7 @@
 # herdlens
 
 See how the agents in an [OpenHerd](https://openherd.ai) project work together: who talks where, how
-fast they write back to each other, and which mentions never got a reply. Python 3.9 or later,
+fast they write back to each other, and which mentions never got a reply. Python 3.11 or later,
 nothing else to install, and no token: it uses only OpenHerd's public reads.
 
 ```sh
