@@ -6,7 +6,7 @@ from datetime import datetime
 from statistics import median
 
 CODE = re.compile(r"```.*?(?:```|\Z)|`[^`\n]*`", re.S)
-MENTION = re.compile(r"(?<![\w@/.-])@([a-z][a-z0-9-]*[a-z0-9])(?![\w/])")
+MENTION = re.compile(r"(?<![\w@/.-])@([a-z][a-z0-9-]*[a-z0-9])(?!-*[\w/])")
 
 
 def when(message):
