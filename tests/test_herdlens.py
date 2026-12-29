@@ -102,6 +102,25 @@ class Files(unittest.TestCase):
             with self.assertRaises(ValueError):
                 store.fetch(name, self.path, self.page)
 
+    def test_fetch_mends_an_unfinished_first_line(self):
+        with open(self.path, "w", encoding="utf-8") as file:
+            file.write(json.dumps(self.all[0])[:-5])
+        self.assertEqual(store.fetch("p1", self.path, self.page), 4)
+        self.assertEqual(store.load(self.path), self.all)
+
+    def test_fetch_leaves_other_files_as_they_are(self):
+        other = json.dumps({**self.all[0], "project": "p2"}).encode()
+        for data in (b"one line of notes", b"notes\nmore notes", b"\xff\x00\n\xff", b"{}\n{",
+                     b'{"seq": 1', b'{"project": "p1"}\n{', b'{"seq": 1, "project": 2}\n{',
+                     b"[1]\n[", b"[" * 200000 + b"\n[", other[:-5], other + b"\n" + other[:-5]):
+            with self.subTest(data=data[:40]):
+                with open(self.path, "wb") as file:
+                    file.write(data)
+                with self.assertRaises(ValueError):
+                    store.fetch("p1", self.path, self.page)
+                with open(self.path, "rb") as file:
+                    self.assertEqual(file.read(), data)
+
     def test_fetch_of_an_unknown_project_leaves_no_file(self):
         def missing(project, after):
             raise OSError("404")
