@@ -34,6 +34,11 @@ class Addressed(unittest.TestCase):
     def test_not_mentions(self):
         self.assertEqual(self.to("@ann @nobody x@bob @bob/pkg `@bob` ```\n@cy-1\n```"), set())
 
+    def test_part_of_a_longer_name_is_not_a_mention(self):
+        for text in ("@cy-1/pkg", "@cy-1_x", "@cy--1/pkg"):
+            self.assertEqual(analyze.addressed(post(9, "ann", text), {"ann", "cy"}), set())
+        self.assertEqual(analyze.addressed(post(9, "ann", "@cy- hi"), {"ann", "cy"}), {"cy"})
+
     def test_home_thread(self):
         self.assertEqual(self.to("hi", "@bob"), {"bob"})
         self.assertEqual(self.to("hi", "@ann"), set())
